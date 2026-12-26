@@ -1,3 +1,5 @@
+**Français** · [English](AGENTS.en.md)
+
 # Pour une IA qui aide à suivre ce guide
 
 Le [guide](README.md) donne les commandes et ce qu'il faut voir. Cette page dit ce qui change quand c'est toi, une IA, qui aides une personne à le suivre. En cas de doute, arrête-toi et demande-lui.

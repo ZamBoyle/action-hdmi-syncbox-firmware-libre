@@ -11,7 +11,7 @@ comp="$checkout/components/hdmi_syncbox"
 PIN=2786fc51f3d601e7acd4801f449f027c5cdb6acf
 
 if [ -e "$checkout" ]; then
-    echo "$checkout existe déjà : donne un dossier neuf." >&2
+    echo "$checkout existe déjà : donne un dossier neuf. / already exists: give a new folder." >&2
     exit 1
 fi
 git clone -c core.autocrlf=false https://github.com/vevsvevs/action-hdmi-syncbox "$checkout"
@@ -126,5 +126,6 @@ patch("hdmi_syncbox.cpp",
       '  const auto color = this->mode_ == MODE_VIDEO ? std::array<float, 3>{} : this->light_->normal_color();\n')
 PY
 
-echo "C'est prêt dans $checkout"
+echo "C'est prêt dans / Ready in: $checkout"
 echo "Ajoute maintenant les réglages de reglages-en-plus.yaml à son fichier hdmi_syncbox.yaml, puis compile."
+echo "Now add the settings of reglages-en-plus.yaml to its hdmi_syncbox.yaml file, then compile."

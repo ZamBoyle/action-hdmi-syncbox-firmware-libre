@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dessine les images du guide, en SVG. Usage : python3 dessins.py DOSSIER, puis convertir chaque .html en .png.
+"""Dessine les images du guide, en SVG. Usage : python3 dessins.py DOSSIER [en], puis convertir chaque .html en .png.
 
 Un mur au crépuscule, des dessins au trait comme une notice de montage, et la lumière du ruban pour seule couleur."""
 import pathlib
@@ -9,6 +9,47 @@ MUR, OMBRE, TRAIT, DOUX = "#262d54", "#1a2042", "#f5f2ea", "#b3bae0"
 CORAIL, AMBRE, MENTHE, AZUR, VIOLET, ROUGE = "#ff6f59", "#ffc247", "#43e0a3", "#4ea6ff", "#b184ff", "#ff3b3b"
 POLICE = "Ubuntu, 'Segoe UI', sans-serif"
 compteur = 0
+anglais = False
+
+ANGLAIS = {
+    # chemin
+    "Préparer": "Prepare", "les outils et": "the tools and", "ton Wi-Fi": "your Wi-Fi",
+    "Ouvrir la porte": "Open the door", "par le Wi-Fi,": "over Wi-Fi,", "sans vis": "no screws",
+    "Donner le Wi-Fi": "Give it Wi-Fi", "depuis ton": "from your", "téléphone": "phone",
+    "Envoyer": "Send", "le firmware": "the final", "définitif": "firmware",
+    "Régler": "Adjust", "la lumière": "the light", "à ton goût": "to your taste",
+    "Rien n'est modifié": "Nothing changed yet",
+    "À partir d'ici, l'appli d'origine ne marche plus": "From here on, the original app no longer works",
+    "De l'étape 2 aux premières couleurs, il nous a fallu 22 minutes.": "From step 2 to the first colours, it took us 22 minutes.",
+    # branchement
+    "Télé": "TV", "Shield, console,": "Shield, console,", "lecteur, décodeur": "player, TV decoder", "Boîtier": "Box",
+    "HDMI": "HDMI", "ruban": "strip", "12 V": "12 V", "Jamais d'USB sur le 12 V": "Never USB on the 12 V",
+    # ruban_dit
+    "Clignote vite": "Blinks fast", "Pas encore prêt :": "Not ready yet:", "coupe, rallume": "power it off", "3 fois": "and on, 3 times",
+    "Clignote lentement": "Blinks slowly", "Prêt pour": "Ready for", "l'étape 2": "step 2",
+    "Rouge, sans bouger": "Steady red", "Normal après": "Normal after", "Suit l'image": "Follows the picture", "C'est gagné": "You did it",
+    # telephone
+    "Wi-Fi": "Wi-Fi", "Ma maison": "My home", "kickstart-bk7238-": "kickstart-bk7238-", "tuya": "tuya", "Le voisin": "Next door",
+    "Choisis ce réseau ouvert": "Pick this open network", "Page du boîtier": "The box's page", "Mot de passe": "Password",
+    "Enregistrer": "Save", "Donne-lui ton Wi-Fi 2,4 GHz": "Give it your 2.4 GHz Wi-Fi",
+    # blocs
+    "12 blocs": "12 blocks", "8 blocs": "8 blocks", "Ta télé, vue de face": "Your TV, from the front",
+    "1 bloc = 3 LED = 9,2 cm": "1 block = 3 LEDs = 9.2 cm", "28 blocs en tout": "28 blocks in all",
+    "Le ruban commence ici": "The strip starts here", "et finit ici": "and ends here",
+    "Longueur du ruban sur un côté, en cm ÷ 9,2 = nombre de blocs": "Length of strip on one side, in cm ÷ 9.2 = number of blocks",
+    # supports
+    "Télé 55 pouces, vue de derrière": "55-inch TV, from behind", "10 supports, à 3 cm du bord": "10 clips, 3 cm from the edge",
+    "Coins arrondis, jamais pliés": "Rounded corners, never folded",
+    "Distances en cm, mesurées sur la télé": "Distances in cm, measured on the TV", "Fin du ruban": "End of the strip",
+    # verifier
+    "6 LED de chaque côté": "6 LEDs on each side", "Bien réglé": "Correct", "9 LED de chaque côté": "9 LEDs on each side",
+    "Ajoute 1 bloc par côté": "Add 1 block per side", "!": "!",
+    "Compte les LED allumées sur un côté, pendant que la mire est à l'écran": "Count the lit LEDs on one side, with the test picture on screen",
+    # secours
+    "L'étape 2 ne part pas": "Step 2 won't start", "Le programme est intact.": "The program is intact.", "Tu recommences.": "Just try again.",
+    "Le Wi-Fi est mauvais": "Wrong Wi-Fi details", "Le boîtier ouvre son": "The box opens its", "réseau de secours.": "fallback network.",
+    "Plus aucune réponse": "No answer at all", "Il reste le câble série,": "Repair by serial cable,", "boîtier ouvert.": "with the box open.",
+}
 
 
 def numero():
@@ -18,6 +59,8 @@ def numero():
 
 
 def texte(x, y, mots, taille=32, couleur=TRAIT, graisse=400, ancre="middle", fixe=False):
+    if anglais and not isinstance(mots, int):
+        mots = ANGLAIS[mots]  # un mot oublié arrête le dessin
     police = "'Ubuntu Mono', monospace" if fixe else POLICE
     return (f'<text x="{x}" y="{y}" font-size="{taille}" fill="{couleur}" font-weight="{graisse}" text-anchor="{ancre}" '
             f'font-family="{police}">{mots}</text>')
@@ -324,6 +367,7 @@ IMAGES = {"accueil": accueil, "chemin": chemin, "branchement": branchement, "rub
 if __name__ == "__main__":
     dossier = pathlib.Path(sys.argv[1])
     dossier.mkdir(parents=True, exist_ok=True)
+    anglais = sys.argv[2:] == ["en"]
     for nom, dessine in IMAGES.items():
         html = dessine()
         (dossier / f"{nom}.html").write_text(html, encoding="utf-8")

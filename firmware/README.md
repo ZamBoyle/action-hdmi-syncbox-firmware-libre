@@ -1,3 +1,5 @@
+**Français** · [English](README.en.md)
+
 # Nos ajouts au firmware
 
 **Tu n'en as pas besoin pour le guide.** Le firmware de vevsvevs suffit pour le ruban. Ces fichiers sont pour toi si tu veux que d'autres lampes suivent aussi l'image, ou si ta Shield donne des couleurs pâles au ruban.

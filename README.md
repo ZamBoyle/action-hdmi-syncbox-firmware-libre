@@ -1,3 +1,5 @@
+**Français** · [English](README.en.md)
+
 # Libérer le boîtier HDMI d'Action, sans l'ouvrir
 
 ![Une télé dont la lumière déborde sur le mur, avec le boîtier HDMI posé dessous](images/accueil.png)

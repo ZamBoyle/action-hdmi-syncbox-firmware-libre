@@ -1,14 +1,17 @@
 # À recopier dans hdmi_syncbox.yaml. N'ajoute jamais un bloc en double : mets chaque ligne dans le bloc qui existe déjà.
+# To copy into hdmi_syncbox.yaml. Never add a block twice: put each line into the block that already exists.
 
 hdmi_syncbox:
-  # ... garde tout ce qui est déjà là, et ajoute ces deux lignes :
+  # ... garde tout ce qui est déjà là, et ajoute ces deux lignes : / keep all that is there, and add these two lines:
   e131_address: ""               # l'adresse de l'appareil qui reçoit l'image, par exemple "192.168.1.60". "" = rien n'est envoyé
-  e131_universe: 1               # l'image prend deux univers : celui-ci et le suivant
+                                 # the address of the device that receives the picture. "" = nothing is sent
+  e131_universe: 1               # l'image prend deux univers : celui-ci et le suivant / two universes: this one and the next
 
 # Deux réglages du ruban, visibles sur la page du boîtier. À ajouter aux listes `number:` et `switch:` déjà là.
+# Two strip settings, shown on the box's page. Add them to the existing `number:` and `switch:` lists.
 number:
   - platform: template
-    name: "Ambilight glow"         # la lumière gardée sur une image noire, 0 = noir
+    name: "Ambilight glow"         # la lumière gardée sur une image noire, 0 = noir / light kept on a black picture
     entity_category: config
     web_server:
       sorting_group_id: grp_ambilight
@@ -25,6 +28,7 @@ number:
 switch:
   - platform: template
     name: "Ambilight Rec2020"      # si ton lecteur reste en 4K HDR même pour un film normal, comme une Shield
+                                   # if your player stays in 4K HDR even for a normal film, like a Shield
     entity_category: config
     web_server:
       sorting_group_id: grp_ambilight
