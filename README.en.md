@@ -27,10 +27,23 @@ Look for the article number on the packaging or the label:
 | Article number | This guide |
 |---|---|
 | **3225765** (Action, LSC) or **6208000100** (Eurodomest) | ✅ Yes, this is the 2nd generation |
-| 3017060, 3207950 or 6204000100 | ❌ No, this is the 1st generation, with another chip |
+| 3017060 or 6204000100 | ❌ No, this is the 1st generation, with another chip: [see the other projects](#for-the-1st-generation-box) |
+| 3207950 | ❌ Very probably the 1st generation too: it has [the same manual](<https://help.calex.eu/hc/nl/articles/25297294810781>) as the 6204000100 |
 | Any other number | ✋ Stop: we do not know which chip is inside |
 
 Check it carefully: the tool used in step 2 cannot recognise the chip for you.
+
+### For the 1st-generation box
+
+The firmware in this guide is made for the BK7238 chip. The older box has a BK7231N: **send it nothing from here**, it might not start again. Other projects exist for it:
+
+| Project | Without opening it? | Does the strip follow the box's picture? |
+|---|---|---|
+| [The guide by NassimDIB](https://github.com/NassimDIB/hdmi-sync-box-ambilight), in English | Yes, over Wi-Fi | No: the colours come from another program, Hyperion. Its author uses it with an LG TV |
+| [AmbiHack](https://github.com/DeadMonkey428/AmbiHack), in English | No: you have to solder an ESP32 board in place of the Wi-Fi module | Yes. The project is still in progress |
+| [The ready-made firmware by seb5594](<https://github.com/seb5594/Action_Battleton_Eurodomest_LSC-Smart-Custom-Firmware-Collection/releases/tag/3017060-eurodomest-hdmi-sync-box>), in English | Yes, if the box accepts the upload over Wi-Fi | Its page does not say |
+
+We have tried none of the three: follow their instructions, not ours.
 
 ### What you gain, what you lose
 
@@ -415,6 +428,8 @@ Take a breath: most problems are solved by repeating a step.
 ## Why no ready-made firmware?
 
 Because the firmware you build contains **your Wi-Fi password**, readable by anyone who has the file. Never share yours. And because it includes code from the chip's maker, and we have not checked whether it may be redistributed. So you build your own, in step 1.4: it is a single command.
+
+A ready-made one exists, with no password inside, [by seb5594](<https://github.com/seb5594/Action_Battleton_Eurodomest_LSC-Smart-Custom-Firmware-Collection/releases/tag/3225765-eurodomest-hdmi-sync-box-2nd-generation>). We have not tried it, and its page does not say whether the strip follows the picture.
 
 ---
 

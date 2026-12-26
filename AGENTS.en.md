@@ -40,7 +40,7 @@ The first must print `4`, the second `0`.
 
 | Before | Required |
 |---|---|
-| Step 1 | The article number is **3225765** or **6208000100**. Any other number: stop |
+| Step 1 | The article number is **3225765** or **6208000100**. Any other number: stop. For the 1st generation, the guide links to other projects |
 | Step 2 | `esphome version` gives `2026.11.0` or higher, and lower than `2027.3` |
 | Step 2 | `esphome compile` showed `Successfully compiled program.` with the real `secrets.yaml` |
 | Step 2 | The file `custom-firmware/T1/esphome-kickstart-bk7238-tuya-2026-10-01.ota.ug.bin` exists |

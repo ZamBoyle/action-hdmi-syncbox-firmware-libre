@@ -27,10 +27,23 @@ Regarde le numéro d'article sur l'emballage ou l'étiquette :
 | Numéro d'article | Ce guide |
 |---|---|
 | **3225765** (Action, LSC) ou **6208000100** (Eurodomest) | ✅ Oui, c'est la 2ᵉ génération |
-| 3017060, 3207950 ou 6204000100 | ❌ Non, c'est la 1ʳᵉ génération, avec une autre puce |
+| 3017060 ou 6204000100 | ❌ Non, c'est la 1ʳᵉ génération, avec une autre puce : [voir les autres projets](#pour-le-boîtier-de-1re-génération) |
+| 3207950 | ❌ Très probablement la 1ʳᵉ génération aussi : il a [le même mode d'emploi](<https://help.calex.eu/hc/nl/articles/25297294810781>) que le 6204000100 |
 | Un autre numéro | ✋ Arrête-toi : nous ne savons pas quelle puce il contient |
 
 Vérifie-le bien : l'outil de l'étape 2 ne sait pas reconnaître la puce à ta place.
+
+### Pour le boîtier de 1re génération
+
+Le firmware de ce guide est fait pour la puce BK7238. L'ancien boîtier a une BK7231N : **ne lui envoie rien d'ici**, il pourrait ne plus démarrer. D'autres projets existent pour lui :
+
+| Projet | Sans l'ouvrir ? | Le ruban suit l'image du boîtier ? |
+|---|---|---|
+| [Le guide de NassimDIB](https://github.com/NassimDIB/hdmi-sync-box-ambilight/blob/main/README.fr.md), en français | Oui, par le Wi-Fi | Non : les couleurs viennent d'un autre logiciel, Hyperion. Son auteur l'utilise avec une télé LG |
+| [AmbiHack](https://github.com/DeadMonkey428/AmbiHack), en anglais | Non : il faut souder une carte ESP32 à la place du module Wi-Fi | Oui. Le projet est encore en travaux |
+| [Le firmware tout prêt de seb5594](<https://github.com/seb5594/Action_Battleton_Eurodomest_LSC-Smart-Custom-Firmware-Collection/releases/tag/3017060-eurodomest-hdmi-sync-box>), en anglais | Oui, si le boîtier accepte l'envoi par le Wi-Fi | Sa page ne le dit pas |
+
+Nous n'avons essayé aucun des trois : suis leurs consignes, pas les nôtres.
 
 ### Ce que tu gagnes, ce que tu perds
 
@@ -415,6 +428,8 @@ Respire : la plupart des soucis se règlent en recommençant une étape.
 ## Pourquoi pas de firmware tout prêt ?
 
 Parce que le firmware fabriqué contient **ton mot de passe Wi-Fi**, lisible par qui a le fichier. Ne partage jamais le tien. Et parce qu'il renferme du code du fabricant de la puce, dont nous n'avons pas vérifié les droits de redistribution. Tu fabriques donc le tien, à l'étape 1.4 : c'est une seule commande.
+
+Il en existe un tout prêt, sans mot de passe dedans, [chez seb5594](<https://github.com/seb5594/Action_Battleton_Eurodomest_LSC-Smart-Custom-Firmware-Collection/releases/tag/3225765-eurodomest-hdmi-sync-box-2nd-generation>). Nous ne l'avons pas essayé, et sa page ne dit pas si le ruban suit l'image.
 
 ---
 
