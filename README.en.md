@@ -317,7 +317,7 @@ Start with the settings circled in orange:
 Change **one setting at a time**, and judge it over several films, in the evening. Tastes, walls and TVs differ.
 
 Two tips:
-- **Close the page when you are done.** On two occasions, our box took several seconds to respond, and all was well again once we closed a page left open on a phone. We could not prove the link.
+- **Close the page when you are done.** On two occasions, our box took several seconds to respond, and all was well again once we closed a page left open on a phone. That was probably the cause: on another box, matiserv [measured](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812) that each log line sent to an open page keeps the program busy for about 5 milliseconds, which can also make the strip late.
 - **The page has no password.** Anyone on your Wi-Fi can open it. Never expose the box to the Internet, and [protect the next uploads](#protect-the-next-uploads).
 
 ---
@@ -417,9 +417,10 @@ Take a breath: most problems are solved by repeating a step.
 | Nothing any more after step 4 | Wait 5 minutes, then look for the `hdmi-syncbox-fallback` network. Its password is the one you made up in step 1.3. Connect, open `http://192.168.4.1` and correct the Wi-Fi. Correct `secrets.yaml` too, or the mistake will come back with the next upload |
 | The page works, but the strip stays dark | Check that **TV Backlight** is on and that the list shows **Ambilight** |
 | The strip stays white when the TV is off | This is by design: with no picture, it shows its plain colour. A short press on the box's button switches it off, another switches it back on |
+| The strip's colours are dull during an HDR film | This is probably a limit of the firmware, not a fault. An HDR film codes its colours differently ([measured by matiserv](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812)), and the firmware reads them like those of an ordinary film. If your player allows it, try the film without HDR |
 | All the settings are a mess | Hold the box's button for 10 seconds: it forgets the settings made on its page and goes back to the Wi-Fi written in `secrets.yaml` |
 
-**And if nothing responds any more?** What remains is a repair over a serial cable, with the box open and some soldering. We have never done it. [matiserv](https://github.com/matiserv/action-hdmi-sync-box) shows where to connect the wires, but the write addresses in that example may not suit this firmware: ask for help before writing anything.
+**And if nothing responds any more?** What remains is a repair over a serial cable, with the box open and some soldering. We have never done it. [matiserv](https://github.com/matiserv/action-hdmi-sync-box) shows where to connect the wires, but do not use the write addresses in that example: they are for a different board definition, [as matiserv confirmed to us](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812). Ask for help before writing anything.
 
 **Want to give the box away or sell it?** Your Wi-Fi password stays inside, even after holding the button for 10 seconds. Change the one on your router first.
 

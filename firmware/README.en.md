@@ -13,6 +13,8 @@
 
 Two other changes come with them: the strip goes dark when there is no picture any more, instead of showing its plain colour, and a setting keeps a faint glow on a black picture.
 
+**The limit of `rec2020.h`:** it is made for an ordinary film on a player that stays in 4K HDR, like a Shield. With a real HDR10 film, the strip's colours will probably be wrong, whether the setting is on or off: the box then receives PQ-coded values (a white of 203 nits reads as 148 out of 255), [as matiserv measured](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812). It would take PQ to light, then BT.2020 to BT.709, as matiserv's ESP32 firmware does. We have not done it yet.
+
 ## Using them
 
 First do the whole [guide](../README.en.md). Then download this repository and run the script:

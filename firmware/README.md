@@ -13,6 +13,8 @@
 
 Deux autres changements viennent avec : le ruban s'éteint quand il n'y a plus d'image, au lieu de montrer sa couleur fixe, et un réglage garde une petite lueur sur une image noire.
 
+**La limite de `rec2020.h` :** il est fait pour un film ordinaire sur un lecteur qui reste en 4K HDR, comme une Shield. Avec un vrai film HDR10, les couleurs du ruban seront sans doute fausses, réglage activé ou non : le boîtier reçoit alors des valeurs codées en PQ (un blanc de 203 nits y vaut 148 sur 255), [comme matiserv l'a mesuré](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812). Il faudrait passer du PQ à la lumière, puis du BT.2020 au BT.709, comme le fait son firmware pour l'ESP32. Nous ne l'avons pas encore fait.
+
 ## S'en servir
 
 Fais d'abord le [guide](../README.md) jusqu'au bout. Puis télécharge ce dépôt et lance le script :

@@ -317,7 +317,7 @@ Commence par les réglages entourés en orange :
 Change **un seul réglage à la fois**, et juge-le sur plusieurs films, le soir. Les goûts, les murs et les télés sont différents.
 
 Deux conseils :
-- **Ferme la page quand tu as fini.** Chez nous, le boîtier a mis plusieurs secondes à répondre à deux moments, et tout est revenu quand nous avons fermé une page restée ouverte sur un téléphone. Nous n'avons pas pu prouver le lien.
+- **Ferme la page quand tu as fini.** Chez nous, le boîtier a mis plusieurs secondes à répondre à deux moments, et tout est revenu quand nous avons fermé une page restée ouverte sur un téléphone. C'est sans doute bien la cause : sur son boîtier, matiserv [a mesuré](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812) que chaque ligne de journal envoyée à une page ouverte occupe le programme environ 5 millièmes de seconde, ce qui peut aussi retarder le ruban.
 - **La page n'a pas de mot de passe.** Toute personne sur ton Wi-Fi peut l'ouvrir. N'ouvre jamais le boîtier vers Internet, et [protège les prochains envois](#protéger-les-prochains-envois).
 
 ---
@@ -417,9 +417,10 @@ Respire : la plupart des soucis se règlent en recommençant une étape.
 | Plus rien après l'étape 4 | Attends 5 minutes, puis cherche le réseau `hdmi-syncbox-fallback`. Son mot de passe est celui que tu as inventé à l'étape 1.3. Connecte-toi, ouvre `http://192.168.4.1` et corrige le Wi-Fi. Corrige aussi `secrets.yaml`, sinon l'erreur reviendra au prochain envoi |
 | La page marche, mais le ruban reste éteint | Vérifie que **TV Backlight** est allumé et que la liste affiche **Ambilight** |
 | Le ruban reste blanc quand la télé est éteinte | C'est le comportement prévu : sans image, il montre sa couleur fixe. Un appui court sur le bouton du boîtier l'éteint, un autre le rallume |
+| Les couleurs du ruban sont ternes pendant un film HDR | C'est sans doute une limite du firmware, pas une panne. Un film HDR code ses couleurs autrement ([mesure de matiserv](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812)), et le firmware les lit comme celles d'un film ordinaire. Si ton lecteur le permet, essaie le film sans HDR |
 | Tout est déréglé | Bouton du boîtier tenu 10 secondes : il oublie les réglages faits sur sa page et revient au Wi-Fi écrit dans `secrets.yaml` |
 
-**Et si plus rien ne répond ?** Il reste la réparation par câble série, boîtier ouvert, avec quelques soudures. Nous ne l'avons jamais faite. [matiserv](https://github.com/matiserv/action-hdmi-sync-box) montre où brancher les fils, mais les adresses d'écriture de son exemple peuvent ne pas convenir à ce firmware : demande de l'aide avant d'écrire quoi que ce soit.
+**Et si plus rien ne répond ?** Il reste la réparation par câble série, boîtier ouvert, avec quelques soudures. Nous ne l'avons jamais faite. [matiserv](https://github.com/matiserv/action-hdmi-sync-box) montre où brancher les fils, mais n'utilise pas les adresses d'écriture de son exemple : elles sont faites pour une autre définition de carte, [comme matiserv nous l'a confirmé](https://github.com/matiserv/action-hdmi-sync-box/issues/1#issuecomment-8097040812). Demande de l'aide avant d'écrire quoi que ce soit.
 
 **Tu veux donner ou vendre le boîtier ?** Ton mot de passe Wi-Fi reste dedans, même après les 10 secondes sur le bouton. Change d'abord celui de ta box.
 
