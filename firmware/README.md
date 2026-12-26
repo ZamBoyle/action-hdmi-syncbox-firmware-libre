@@ -17,7 +17,7 @@ Fais d'abord le [guide](../README.md) jusqu'au bout. Puis télécharge ce dépô
 
 ```bash
 cd ~/boitier-hdmi
-git clone https://github.com/ZamBoyle/action-hdmi-syncbox-guide guide
+git clone https://github.com/ZamBoyle/action-hdmi-syncbox-firmware-libre guide
 cd guide/firmware
 ./ajouter.sh ~/boitier-hdmi/avec-ajouts
 cp ~/boitier-hdmi/action-hdmi-syncbox/secrets.yaml ~/boitier-hdmi/avec-ajouts/

@@ -438,4 +438,8 @@ Rien de tout ceci n'existerait sans eux :
 - **[seb5594](https://github.com/seb5594)**, pour les outils Home Assistant ;
 - **[ESPHome](https://esphome.io)**, pour tout le reste.
 
+## Licence
+
+Le texte, les dessins et la mire sont sous licence [CC BY 4.0](LICENSE) : tu peux les reprendre, les traduire et les modifier, même pour les vendre, en citant ZamBoyle et ce dépôt, et en disant ce que tu as changé. Le code du dossier [firmware](firmware/) part de celui de matiserv et garde sa [licence MIT](firmware/LICENSE).
+
 <sub>Projet indépendant, sans lien avec Action, LSC, Eurodomest ou Tuya. « Ambilight » est une marque de Philips ; ici, c'est le nom d'un réglage du firmware.</sub>
