@@ -13,11 +13,24 @@ Deux autres changements viennent avec : le ruban s'éteint quand il n'y a plus d
 
 ## S'en servir
 
+Fais d'abord le [guide](../README.md) jusqu'au bout. Puis télécharge ce dépôt et lance le script :
+
 ```bash
+cd ~/boitier-hdmi
+git clone https://github.com/ZamBoyle/action-hdmi-syncbox-guide guide
+cd guide/firmware
 ./ajouter.sh ~/boitier-hdmi/avec-ajouts
+cp ~/boitier-hdmi/action-hdmi-syncbox/secrets.yaml ~/boitier-hdmi/avec-ajouts/
 ```
 
-Dans ce nouveau dossier, recopie les lignes de `reglages-en-plus.yaml`, mets ton `secrets.yaml`, puis compile et envoie comme dans le [guide](../README.md).
+Dans `~/boitier-hdmi/avec-ajouts/hdmi_syncbox.yaml`, recopie les lignes de `reglages-en-plus.yaml`. Remets-y aussi ce que tu avais changé dans l'autre fichier : les blocs du ruban et `encryption: {}`. Puis fabrique et envoie, avec l'adresse de ton boîtier :
+
+```bash
+cd ~/boitier-hdmi
+source outils/bin/activate
+cd avec-ajouts
+esphome compile hdmi_syncbox.yaml && esphome upload hdmi_syncbox.yaml --device 192.168.1.50
+```
 
 ## Ce que le boîtier envoie
 
@@ -28,7 +41,9 @@ L'image part en **E1.31** (aussi appelé sACN), un format courant pour les lumi�
 - les couleurs brutes, sans correction ;
 - 10 à 12 images par seconde environ, et seulement quand il y a un signal HDMI.
 
-Chez nous, une appli maison la reçoit. Nous ne l'avons pas essayé avec d'autres logiciels.
+L'image part **sans être chiffrée** : toute personne sur ton réseau peut la voir, en 16 × 16 points. Tant que `e131_address` est vide, rien n'est envoyé.
+
+Chez nous, une appli maison la reçoit. Nous ne l'avons pas essayé avec d'autres logiciels. Un logiciel strict peut la refuser : l'identifiant de l'expéditeur (le « CID ») est à zéro, et les deux univers partagent le même compteur.
 
 ## Licence
 

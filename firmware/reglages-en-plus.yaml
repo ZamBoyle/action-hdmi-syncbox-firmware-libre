@@ -2,7 +2,7 @@
 
 hdmi_syncbox:
   # ... garde tout ce qui est déjà là, et ajoute ces deux lignes :
-  e131_address: "192.168.1.60"   # l'appareil qui reçoit l'image. "" = rien n'est envoyé
+  e131_address: ""               # l'adresse de l'appareil qui reçoit l'image, par exemple "192.168.1.60". "" = rien n'est envoyé
   e131_universe: 1               # l'image prend deux univers : celui-ci et le suivant
 
 # Deux réglages du ruban, visibles sur la page du boîtier. À ajouter aux listes `number:` et `switch:` déjà là.

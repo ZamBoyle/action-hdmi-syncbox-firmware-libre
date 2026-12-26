@@ -289,7 +289,8 @@ def verifier():
                  f'<rect x="{x + lw - 16 - c}" y="{y + 8}" width="{c + 8}" height="{c}" fill="#fff"/><rect x="{x + lw / 2 - 60}" y="{y + lh - 40}" width="120" height="32" fill="#777"/>')
         pas = 11
         leds = "".join(f'<circle cx="{px}" cy="{y + 6 + k * pas}" r="4.6" fill="{TRAIT}" opacity="{1 if k < led - 3 else .5}"/>' for k in range(led) for px in (x - 20, x + lw + 20))
-        haut = "".join(f'<circle cx="{x + 8 + k * 16 if s else x + lw - 8 - k * 16}" cy="{y - 20}" r="4.6" fill="{TRAIT}"/>' for k in range(4) for s in (0, 1))
+        # Calculé avec le code des zones : bien réglé, 3 LED vives puis 3 plus faibles ; un bloc de trop en haut, 3 faibles.
+        haut = "".join(f'<circle cx="{x + 8 + k * pas if s else x + lw - 8 - k * pas}" cy="{y - 20}" r="4.6" fill="{TRAIT}" opacity="{1 if bon and k < 3 else .5}"/>' for k in range(6 if bon else 3) for s in (0, 1))
         d += flou(leds + haut, 13, 1) + flou(leds, 5, 1) + cadre(x, y, lw, lh, 12, "#0e1228") + ecran + leds + haut
         d += texte(x + lw / 2, 412, titre, 38, graisse=700) + texte(x + lw / 2 + 22, 470, quoi, 34, couleur=MENTHE if bon else AMBRE, graisse=500)
         lx = x + lw / 2 + 22 - (100 if bon else 200)
@@ -302,7 +303,7 @@ def verifier():
 def secours():
     w, h = 1200, 410
     d = ""
-    for i, (nom, quoi, c) in enumerate([("L'étape 2 ne part pas", ["Rien n'a changé.", "Tu recommences."], MENTHE),
+    for i, (nom, quoi, c) in enumerate([("L'étape 2 ne part pas", ["Le programme est intact.", "Tu recommences."], MENTHE),
                                         ("Le Wi-Fi est mauvais", ["Le boîtier ouvre son", "réseau de secours."], AMBRE),
                                         ("Plus aucune réponse", ["Il reste le câble série,", "boîtier ouvert."], CORAIL)]):
         cx = 210 + i * 390
